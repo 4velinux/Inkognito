@@ -507,7 +507,7 @@ button.lock:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
         <span class="tsep"></span>
         <button class="tb" data-cmd="clear" title="Remove styling from selection (or everything)"><span class="cap">Clear</span></button>
         <button class="tb" data-cmd="find" title="Find and replace (Ctrl/⌘ F)"><span class="cap">Find</span></button>
-        <button class="tb" data-cmd="markdown" title="Turn **bold**, *italic*, ~~strike~~, `code` and - lists into LinkedIn text"><span class="cap">MD→</span></button>
+        <button class="tb" data-cmd="markdown" title="Convert Markdown (**bold**, *italic*, headings, lists, quotes, code) into LinkedIn text"><span class="cap">MD→</span></button>
         <button class="tb" data-cmd="tidy" title="Trim trailing spaces, collapse extra blank lines"><span class="cap">Tidy</span></button>
         <div class="pop-wrap tb-shortcuts">
           <button class="tb" data-pop="p-help" aria-expanded="false" aria-label="Keyboard shortcuts" title="Keyboard shortcuts"><span>⌨</span><span class="cap">Shortcuts</span></button>
@@ -862,16 +862,76 @@ function changeCase(kind){
 }
 
 /* markdown + html paste */
-function inlineMd(l){return l
-  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'$1 ($2)')
-  .replace(/`([^`]+)`/g,function(_,x){return restyle(x,'mono')})
-  .replace(/(\*\*\*|___)(?=\S)(.+?)\1/g,function(_,a,x){return restyle(x,'sansBoldItalic')})
-  .replace(/(\*\*|__)(?=\S)(.+?)\1/g,function(_,a,x){return restyle(x,'sansBold')})
-  .replace(/(^|[^*\w])\*(?=\S)([^*\n]+?)\*(?!\w)/g,function(_,p,x){return p+restyle(x,'sansItalic')})
-  .replace(/(^|[^_\w\/])_(?=\S)([^_\n]+?)_(?![\w\/])/g,function(_,p,x){return p+restyle(x,'sansItalic')})
-  .replace(/~~(.+?)~~/g,function(_,x){return addMark(x,MARK.strike)})}
-function mdToUnicode(t){return t.split('\n').map(function(line){var h=line.match(/^\s{0,3}#{1,6}\s+(.*)$/);if(h)return restyle(inlineMd(h[1]),'sansBold');var l=line.replace(/^(\s*)[-*+]\s+(?!\[)/,'$1• ').replace(/^(\s*)[-*]\s+\[ \]\s+/,'$1☐ ').replace(/^(\s*)[-*]\s+\[x\]\s+/i,'$1☑ ');if(/^\s*(\*\s*){3,}$|^\s*(-\s*){3,}$/.test(line))return '━━━━━━━━━━';return inlineMd(l)}).join('\n')}
-function looksMd(t){return /(\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|^\s{0,3}#{1,6}\s|`[^`\n]+`)/m.test(t)}
+function inlineMd(l){
+  var tok=[],keep=function(s){var i=tok.length;tok.push(s);return '\uE000'+i+'\uE001'};
+  function styleSeg(str,id){return str.split(/(\uE000\d+\uE001)/).map(function(p,i){return i%2?p:restyle(p,id)}).join('')}
+  function markSeg(str,m){return str.split(/(\uE000\d+\uE001)/).map(function(p,i){return i%2?p:addMark(p,m)}).join('')}
+  var s=l
+    .replace(/\\([\\`*_{}\[\]()#+\-.!~|])/g,function(_,c){return keep(c)})
+    .replace(/`([^`\n]+)`/g,function(_,x){return keep(restyle(x,'mono'))})
+    .replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g,function(_,alt,url){return alt?alt+' '+keep('('+url+')'):keep(url)})
+    .replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s]+)\)/g,function(_,txt,url){return txt+' '+keep('('+url+')')})
+    .replace(/https?:\/\/[^\s<>)\]]+/g,function(url){return keep(url)})
+    .replace(/(\*\*\*|___)(?=\S)(\S|[^\n]*?\S)\1/g,function(_,a,x){return styleSeg(x,'sansBoldItalic')})
+    .replace(/(\*\*|__)(?=\S)(\S|[^\n]*?\S)\1/g,function(_,a,x){
+      var inner=x.replace(/(^|[^*\w])\*(?=\S)([^*\n]*?\S|\S)\*(?!\w)/g,function(_,p,y){return p+'\uE002'+y+'\uE003'});
+      return inner.split(/(\uE002[^\uE003]*\uE003)/).map(function(part){
+        if(part[0]==='\uE002'&&part[part.length-1]==='\uE003')return styleSeg(part.slice(1,-1),'sansBoldItalic');
+        return styleSeg(part,'sansBold');
+      }).join('');
+    })
+    .replace(/(^|[^*\w])\*(?=\S)([^*\n]*?\S|\S)\*(?!\w)/g,function(_,p,x){return p+styleSeg(x,'sansItalic')})
+    .replace(/(^|[^_\w\/])_(?=\S)([^_\n]*?\S|\S)_(?![\w\/])/g,function(_,p,x){return p+styleSeg(x,'sansItalic')})
+    .replace(/~~(?=\S)([^~\n]*?\S|\S)~~/g,function(_,x){return markSeg(x,MARK.strike)});
+  return s.replace(/\uE000(\d+)\uE001/g,function(_,i){return tok[+i]});
+}
+function isTableSep(line){return /^\s*\|?(?:\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?\s*$/.test(line)}
+function isTableRow(line){return /^\s*\|.+\|\s*$/.test(line)}
+function parseTableCells(line){return line.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim()})}
+function mdToUnicode(t){
+  var norm=t.replace(/\r\n?/g,'\n'),trim=norm.trim();
+  var wrap=trim.match(/^(`{3,}|~{3,})([a-z0-9_-]*)[ \t]*\n([\s\S]*?)\n\1[ \t]*$/i);
+  if(wrap){
+    var lang=wrap[2].toLowerCase(),inner=wrap[3],fenceCh=wrap[1][0],hasInnerFence=new RegExp('^\\s{0,3}'+fenceCh+'{3,}','m').test(inner);
+    if(!hasInnerFence&&(/^(markdown|md|txt|text|plain)$/.test(lang)||(lang===''&&looksMd(inner))))norm=inner;
+  }
+  var lines=norm.split('\n'),out=[],fence=null;
+  for(var i=0;i<lines.length;i++){
+    var line=lines[i];
+    if(fence){
+      var close=line.match(/^\s{0,3}(`{3,}|~{3,})\s*$/);
+      if(close&&close[1][0]===fence[0]&&close[1].length>=fence.length){fence=null;continue}
+      out.push(restyle(line,'mono'));continue;
+    }
+    var open=line.match(/^\s{0,3}(`{3,}|~{3,})/);
+    if(open){fence=open[1];continue}
+    if(isTableRow(line)&&i+1<lines.length&&isTableSep(lines[i+1])){
+      out.push(parseTableCells(line).map(function(c){return restyle(inlineMd(c),'sansBold')}).join(' · '));
+      i++;
+      while(i+1<lines.length&&isTableRow(lines[i+1])){i++;out.push(parseTableCells(lines[i]).map(inlineMd).join(' · '))}
+      continue;
+    }
+    var h=line.match(/^\s{0,3}#{1,6}\s+(.*?)(?:\s+#+\s*)?$/);
+    if(h){out.push(restyle(inlineMd(h[1]),'sansBold'));continue}
+    if(/^\s{0,3}(?:(\*\s*){3,}|(-\s*){3,}|(_\s*){3,})$/.test(line)){out.push('━━━━━━━━━━');continue}
+    var q=line.match(/^\s{0,3}>\s?(.*)$/);
+    if(q){out.push(q[1]?'│ '+inlineMd(q[1]):'│');continue}
+    var l=line
+      .replace(/^(\s*)[-*+]\s+\[ \]\s+/,'$1☐ ')
+      .replace(/^(\s*)[-*+]\s+\[x\]\s+/i,'$1☑ ')
+      .replace(/^(\s*)[-*+]\s+/,'$1• ')
+      .replace(/^(\s*)(\d{1,2})\)\s+/,'$1$2. ');
+    out.push(inlineMd(l));
+  }
+  return out.join('\n');
+}
+function looksMd(t){
+  var s=t.replace(/\r\n?/g,'\n');
+  return /(\*\*[^*\n]+\*\*|__[^_\n]+__|~~[^~\n]+~~|^\s{0,3}#{1,6}\s+\S|`[^`\n]+`|^\s{0,3}(?:`{3,}|~{3,})|!?\[[^\]\n]+\]\((?:https?:|mailto:)[^)\s]+\)|^\s{0,3}>\s+\S|^\s*[-*+]\s+(?:\[[ xX]\]\s+)?\S|^\s{0,3}(?:(\*\s*){3,}|(-\s*){3,}|(_\s*){3,})$|(^|[^*\w])\*(?=\S)([^*\n]*?\S|\S)\*(?!\w))/m.test(s);
+}
+function hasRichHtml(html){
+  return /<(b|strong|i|em|s|strike|del|u|ins|li|h[1-6])[\s>]|font-weight\s*:\s*(?:bold|bolder|[6-9]00)|font-style\s*:\s*(?:italic|oblique)|text-decoration[^;]*?(?:line-through|underline)/i.test(html);
+}
 function fmtRun(t,st){var id=st.m?'mono':(st.b&&st.i)?'sansBoldItalic':st.b?'sansBold':st.i?'sansItalic':null;if(id)t=restyle(t,id);if(st.s)t=addMark(t,MARK.strike);if(st.u)t=addMark(t,MARK.underline);return t}
 function htmlToUnicode(html){
   var doc=new DOMParser().parseFromString(html,'text/html'),out='';
@@ -1294,10 +1354,10 @@ ta.addEventListener('scroll',function(){bd.scrollTop=ta.scrollTop});
 ['select','keyup','mouseup','focus'].forEach(function(ev){ta.addEventListener(ev,updateToolbar)});
 document.addEventListener('selectionchange',function(){if(document.activeElement===ta)updateToolbar()});
 ta.addEventListener('beforeinput',function(e){if(inserting||!state.typing)return;if(e.inputType!=='insertText'||!e.data||e.isComposing)return;e.preventDefault();replaceSel(restyle(e.data,state.typing),false)});
-ta.addEventListener('paste',function(e){var cd=e.clipboardData;if(!cd)return;var html=cd.getData('text/html'),txt=cd.getData('text/plain'),out=null;
-  if(prefs.rich&&html&&/<(b|strong|i|em|s|strike|del|u|li|h[1-6])[\s>]|font-weight|font-style|line-through|underline/i.test(html))out=htmlToUnicode(html);
-  else if(prefs.md&&txt&&looksMd(txt))out=mdToUnicode(txt);
-  if(out!=null&&out!==''){e.preventDefault();replaceSel(out,false);toast('Pasted with formatting kept')}});
+ta.addEventListener('paste',function(e){var cd=e.clipboardData;if(!cd)return;var html=cd.getData('text/html'),txt=cd.getData('text/plain'),out=null,msg='Pasted with formatting kept';
+  if(prefs.md&&txt&&looksMd(txt)){out=mdToUnicode(txt);msg='Markdown converted on paste'}
+  else if(prefs.rich&&html&&hasRichHtml(html))out=htmlToUnicode(html);
+  if(out!=null&&out!==''){e.preventDefault();replaceSel(out,false);toast(msg)}});
 ta.addEventListener('keydown',function(e){
   var mod=e.ctrlKey||e.metaKey;if(!mod)return;var k=e.key.toLowerCase();
   if(k==='b'&&!e.shiftKey){e.preventDefault();run('bold')}
@@ -1487,7 +1547,7 @@ $('#themeBtn').onclick=function(){prefs.theme=THEMES[(THEMES.indexOf(prefs.theme
 var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on')},2200)}
 
 /* ---------- privacy footer ---------- */
-var VERSION='2.0.0';
+var VERSION='2.1.0';
 $('#appVer').textContent='v'+VERSION;
 var netEntries=[],netSeen=new Set(),netAvailable=false;
 function external(e){return /^https?:/i.test(e.name||'')}

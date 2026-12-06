@@ -20,6 +20,8 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck lighttpd
       - name: Privacy guard
         run: bash scripts/check.sh
+      - name: Markdown paste tests
+        run: node --test tests/markdown-paste.cjs
       - name: Web server configs parse
         run: |
           lighttpd -tt -f docker/lighttpd.conf

@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.1.0 · 2026-12-07
+
+- Improve Markdown paste conversion for text copied from AI terminals and code editors: prioritize Markdown over terminal-generated `text/html` when plain text contains Markdown, and ignore `font-weight: normal` / `font-style: normal` wrapper spans.
+- Unwrap outer ```` ```markdown ```` (and `md`, `text`, `plain`) code fences around a pasted draft, and convert embedded fenced code blocks to Unicode monospace without mangling symbols inside.
+- Add Markdown support for blockquotes (`>`), tables (bold headers, `·` separators), `___` dividers, `1)` numbered lists, nested bold-italic (`**bold with *italic* inside**`), escaped punctuation, and Windows (`\r\n`) line endings, while protecting URLs and inline code underscores from italic conversion.
+- Add unit tests in `tests/markdown-paste.cjs` and run them in CI alongside `scripts/check.sh`.
+
 ## v2.0.0 · 2026-11-16
 
 - Greet first-time visitors with a short introduction: what Inkognito is, the zero-request guarantee, and a direct link to download the single file. It closes for good with one click, never shows inside an embedding frame, and reopens from "About and download" in the footer.
