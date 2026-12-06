@@ -10,6 +10,7 @@
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Pedro%20Avelino-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pedroavelino)
 [![GitHub](https://img.shields.io/badge/GitHub-4velinux%2FInkognito-181717?logo=github&logoColor=white)](https://github.com/4velinux/Inkognito)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/psavasp)
 [![Privacy check](https://github.com/4velinux/Inkognito/actions/workflows/ci.yml/badge.svg)](https://github.com/4velinux/Inkognito/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/4velinux/Inkognito?label=release&color=3F51B5)](https://github.com/4velinux/Inkognito/releases/latest)
 [![Network requests](https://img.shields.io/badge/network%20requests-0-2E7D32)](#-the-receipts)

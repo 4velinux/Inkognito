@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.1.1 · 2026-12-07
+
+- Add a zero-request `Buy me a coffee` Ko-fi link (`ko-fi.com/psavasp`) to the footer alongside LinkedIn and GitHub, plus a README badge and `.github/FUNDING.yml`.
+
 ## v2.1.0 · 2026-12-07
 
 - Improve Markdown paste conversion for text copied from AI terminals and code editors: prioritize Markdown over terminal-generated `text/html` when plain text contains Markdown, and ignore `font-weight: normal` / `font-style: normal` wrapper spans.
