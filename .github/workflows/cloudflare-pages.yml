@@ -45,4 +45,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # Wrangler automatically bundles ./functions alongside _site.
           command: pages deploy _site --project-name=inkognito --branch=main

@@ -22,6 +22,8 @@ jobs:
         run: bash scripts/check.sh
       - name: Markdown paste tests
         run: node --test tests/markdown-paste.cjs
+      - name: Edge counter tests
+        run: node --test tests/pages-counter.cjs
       - name: Web server configs parse
         run: |
           lighttpd -tt -f docker/lighttpd.conf
