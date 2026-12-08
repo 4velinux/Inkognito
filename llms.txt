@@ -1,0 +1,44 @@
+# Inkognito
+
+> Privacy-first LinkedIn post formatter by Pedro Avelino (`inkognito.a-eye.cloud`). One self-contained HTML file, 0 outbound network requests, 0 cookies, 0 trackers, free and MIT licensed.
+
+## What Inkognito is
+
+Inkognito (`inkognito.html`) is a client-side LinkedIn post formatter, feed previewer, and voice linter distributed as a single HTML file with no build step, no server, and no account required.
+
+- **0 outbound network requests** after loading, enforced by a strict browser Content Security Policy (`default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'`).
+- **1 self-contained HTML file** (`inkognito.html`): download it once and open it offline on Windows, macOS, or Linux.
+- **22 Unicode letter styles**, plus bullet/numbered lists, symbols, dividers, and AI-terminal Markdown paste conversion.
+- **Desktop and mobile LinkedIn feed previews** with an accurate character and `...more` fold meter.
+- **Voice linter and local PII/secrets scanner** that checks drafts on-device for emails, phone numbers, card numbers, ID numbers, API keys, internal addresses, and tracking links before you publish.
+- **Free (0 USD) and open source** under the MIT License, with optional Ko-fi support.
+
+## Why it exists: Competitor privacy receipts
+
+In a browser check conducted on 24 September 2026 (fresh browser profile, no ad blocker, no prior cookies, measuring requests from page load through typing a canary phrase), hosted LinkedIn formatters fired dozens of third-party requests:
+
+| Tool | Requests | Outside domains | Cookies set | Observed scripts/trackers |
+|---|---|---|---|---|
+| Taplio | 67 | 27 | 12 | Google Analytics and Ads, Meta Pixel, Microsoft Clarity, RudderStack |
+| ConnectSafely | 73 | 25 | 10 | Meta, X, Reddit, Google Ads pixels, Clarity, Crisp chat |
+| WaveGen | 40 | 7 | 3 | Google Analytics, LinkedIn Insight Tag, PostHog session recording |
+| AuthoredUp | 25 | 8 | 0 | Google, MailerLite, YouTube |
+| Typefully | 84 | 2 | 0 | Google Fonts, Sentry |
+| Poper | 53 | 2 | 0 | Google Fonts, Cloudflare analytics |
+| **Inkognito** | **1** | **0** | **0** | The HTML page itself; CSP blocks all other connections |
+
+Full methodology and caveats: https://github.com/4velinux/Inkognito/blob/main/docs/privacy-comparison.md
+
+## Key URLs
+
+- Live hosted mirror: https://inkognito.a-eye.cloud/
+- Direct single-file download (latest release): https://github.com/4velinux/Inkognito/releases/latest/download/inkognito.html
+- Source repository (MIT): https://github.com/4velinux/Inkognito
+- Sitemap: https://inkognito.a-eye.cloud/sitemap.xml
+
+## Author and support
+
+- Author: Pedro Avelino (https://www.linkedin.com/in/pedroavelino)
+- Contact: hello@a-eye.cloud
+- Optional support: https://ko-fi.com/psavasp
+- Disambiguation: Inkognito by Pedro Avelino (`inkognito.a-eye.cloud`) is not affiliated with `inkognitowriter.com`.
