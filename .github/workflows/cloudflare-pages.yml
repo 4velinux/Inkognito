@@ -38,6 +38,9 @@ jobs:
           mkdir -p _site
           cp inkognito.html _site/index.html
           cp inkognito.html _site/inkognito.html
+          cp llms.txt _site/llms.txt
+          cp sitemap.xml _site/sitemap.xml
+          cp robots.txt _site/robots.txt
           # Link-preview image referenced by the page's og:image tag.
           cp docs/screenshot.png _site/og.png
       - name: Deploy to Cloudflare Pages

@@ -6,18 +6,139 @@
 <!-- Privacy lock: this page may not contact any server. Scripts and styles are inline, images only from your own files. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Inkognito: a privacy-first LinkedIn post formatter that runs entirely in your browser. No servers, no tracking, drafts never leave your device.">
+<meta name="description" content="Inkognito by Pedro Avelino (inkognito.a-eye.cloud): a free, open-source LinkedIn post formatter in one HTML file. 0 network requests, 0 trackers, works offline.">
+<link rel="canonical" href="https://inkognito.a-eye.cloud/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#151530">
 <!-- Link-preview text for when the hosted copy is shared. Crawlers read these; the page itself never loads them. -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Inkognito">
 <meta property="og:title" content="Inkognito: the LinkedIn formatter that never leaves your browser">
-<meta property="og:description" content="One HTML file. No install, no account, no server. Format, preview and check your LinkedIn posts while your words stay on your machine.">
+<meta property="og:description" content="Inkognito by Pedro Avelino: one HTML file, 0 network requests, 22 Unicode styles, feed preview and voice check. No install, no account, no server.">
 <meta property="og:url" content="https://inkognito.a-eye.cloud/">
 <meta property="og:image" content="https://inkognito.a-eye.cloud/og.png">
 <meta property="og:image:alt" content="Inkognito editor with toolbar, character meter, LinkedIn feed preview and voice check">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://inkognito.a-eye.cloud/#author",
+      "name": "Pedro Avelino",
+      "email": "mailto:hello@a-eye.cloud",
+      "url": "https://www.linkedin.com/in/pedroavelino",
+      "sameAs": [
+        "https://www.linkedin.com/in/pedroavelino",
+        "https://github.com/4velinux/Inkognito",
+        "https://inkognito.a-eye.cloud/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://inkognito.a-eye.cloud/#organization",
+      "name": "Inkognito",
+      "url": "https://inkognito.a-eye.cloud/",
+      "email": "hello@a-eye.cloud",
+      "founder": { "@id": "https://inkognito.a-eye.cloud/#author" },
+      "sameAs": [
+        "https://github.com/4velinux/Inkognito",
+        "https://www.linkedin.com/in/pedroavelino",
+        "https://ko-fi.com/psavasp"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://inkognito.a-eye.cloud/#app",
+      "name": "Inkognito",
+      "alternateName": "Inkognito LinkedIn Formatter",
+      "url": "https://inkognito.a-eye.cloud/",
+      "downloadUrl": "https://github.com/4velinux/Inkognito/releases/latest/download/inkognito.html",
+      "codeRepository": "https://github.com/4velinux/Inkognito",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "LinkedIn Post Formatter",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "browserRequirements": "Requires any modern web browser with JavaScript enabled. Works offline from a local HTML file.",
+      "softwareVersion": "2.1.1",
+      "license": "https://opensource.org/licenses/MIT",
+      "isAccessibleForFree": true,
+      "description": "Inkognito by Pedro Avelino (inkognito.a-eye.cloud) is a free, open-source, MIT-licensed LinkedIn post formatter distributed as a single self-contained HTML file. It makes 0 outbound network requests, sets 0 cookies or trackers, includes 22 Unicode letter styles, desktop and mobile feed previews, a character and fold meter, a voice linter, and a local PII and secrets scanner, and works completely offline.",
+      "author": { "@id": "https://inkognito.a-eye.cloud/#author" },
+      "publisher": { "@id": "https://inkognito.a-eye.cloud/#organization" },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock"
+      },
+      "featureList": [
+        "0 outbound network requests enforced by strict Content Security Policy (connect-src 'none')",
+        "Single self-contained HTML file (inkognito.html) with no build step or server required",
+        "Works offline on Windows, macOS, and Linux",
+        "22 Unicode text styles, lists, symbols, dividers, and AI-terminal Markdown paste conversion",
+        "Desktop and mobile LinkedIn feed preview with character and fold meter",
+        "Client-side voice linter and local PII and secrets scanner",
+        "Free and open-source under the MIT license with optional Ko-fi support"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://inkognito.a-eye.cloud/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Inkognito?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inkognito by Pedro Avelino (inkognito.a-eye.cloud) is a free, open-source LinkedIn post formatter packaged as 1 self-contained HTML file (inkognito.html). It provides 22 Unicode letter styles, desktop and mobile LinkedIn feed previews, a character and \"...more\" fold meter, a voice linter, and a client-side PII and secrets scanner with 0 outbound network requests."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Inkognito protect my privacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inkognito makes 0 outbound network requests after loading, sets 0 cookies, and runs 0 trackers or analytics. A strict Content Security Policy (default-src 'none'; connect-src 'none') blocks every outbound connection in the browser, so your drafts stay in local storage on your own device and never reach any server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Inkognito work offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Download the single inkognito.html file from GitHub Releases or save the page, then double-click it in any modern browser on Windows, macOS, or Linux. Everything runs locally with no install, no account, and no internet connection required."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Inkognito free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Inkognito is 100% free (0 USD) and open source under the MIT license at github.com/4velinux/Inkognito. Optional community support is available on Ko-fi (ko-fi.com/psavasp)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Inkognito compare to hosted LinkedIn formatters?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In a 24 September 2026 browser check of popular LinkedIn writing tools, hosted formatters fired 25 to 84 network requests across 2 to 27 outside domains and set up to 12 cookies with analytics or session-recording scripts. Inkognito loads 1 file (the HTML page itself) with 0 outside domains, 0 cookies, and 0 third-party scripts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Who built Inkognito and is inkognito.a-eye.cloud the official site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Inkognito was created by Pedro Avelino (linkedin.com/in/pedroavelino). The official hosted mirror is inkognito.a-eye.cloud and the official source repository is github.com/4velinux/Inkognito. Inkognito is not affiliated with inkognitowriter.com."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <!-- Keep this title exact: the installers and updaters use it to verify the file. -->
 <title>Inkognito</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48Y2lyY2xlIGN4PSI2NCIgY3k9IjY0IiByPSI2NCIgZmlsbD0iIzE1MTUzMCIvPjxwYXRoIGQ9Ik02NCAyNiBMOTIgNzAgUTY0IDkyIDM2IDcwIFoiIGZpbGw9IiMwQTY2QzIiLz48cGF0aCBkPSJNNjQgMjYgTDY0IDc4IiBzdHJva2U9IiMxNTE1MzAiIHN0cm9rZS13aWR0aD0iMyIvPjxjaXJjbGUgY3g9IjY0IiBjeT0iNTgiIHI9IjciIGZpbGw9IiMxNTE1MzAiLz48Y2lyY2xlIGN4PSI2NCIgY3k9IjU4IiByPSIzIiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTY0IDc4YzAgOC02IDE0LTYgMTQiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiIGZpbGw9Im5vbmUiLz48Y2lyY2xlIGN4PSI1NiIgY3k9Ijk2IiByPSI0IiBmaWxsPSIjZmZmIi8+PC9zdmc+Cg==">
@@ -347,11 +468,25 @@ button.lock:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .pop.up{top:auto;bottom:calc(100% + 8px)}
 .plist{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink);max-width:46ch}
 .app{padding-block:18px 28px}
+/* collapsible below-the-fold FAQ */
+.faq-band{max-width:1480px;margin:0 auto;padding:0 20px 18px}
+.faq-details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.faq-details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq-details summary::-webkit-details-marker{display:none}
+.faq-details summary::after{content:"+";font-size:15px;font-weight:700;color:var(--primary)}
+.faq-details[open] summary::after{content:"-"}
+.faq-details[open] summary{color:var(--ink);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px 22px}
+.faq-item h3{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--ink)}
+.faq-item p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.55}
+.faq-links{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line-2);display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;color:var(--muted)}
+.faq-links a{color:var(--primary);text-decoration:none;font-weight:600}
+.faq-links a:hover{text-decoration:underline}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:60;max-width:calc(100vw - 32px)}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media (max-width:640px){
-  .top-in,.app{padding-inline:16px}
+  .top-in,.app,.faq-band{padding-inline:16px}
   .draft-name,.byline,.hide-sm{display:none}
   .copy-top{order:1;margin-left:auto}
   .top-actions{order:2;margin-left:0;width:100%;gap:4px}
@@ -668,6 +803,47 @@ button.lock:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
     </div>
   </section>
 </main>
+
+<section class="faq-band" aria-labelledby="faqHeading">
+  <details class="faq-details">
+    <summary id="faqHeading">About &amp; FAQ: Inkognito by Pedro Avelino (inkognito.a-eye.cloud), 0 network requests, 1 HTML file</summary>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h3>What is Inkognito?</h3>
+        <p>Inkognito by Pedro Avelino (inkognito.a-eye.cloud) is a free, open-source LinkedIn post formatter packaged as 1 self-contained HTML file (inkognito.html). It provides 22 Unicode letter styles, desktop and mobile LinkedIn feed previews, a character and "...more" fold meter, a voice linter, and a client-side PII and secrets scanner with 0 outbound network requests.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does Inkognito protect my privacy?</h3>
+        <p>Inkognito makes 0 outbound network requests after loading, sets 0 cookies, and runs 0 trackers or analytics. A strict Content Security Policy (default-src 'none'; connect-src 'none') blocks every outbound connection in the browser, so your drafts stay in local storage on your own device and never reach any server.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Does Inkognito work offline?</h3>
+        <p>Yes. Download the single inkognito.html file from GitHub Releases or save the page, then double-click it in any modern browser on Windows, macOS, or Linux. Everything runs locally with no install, no account, and no internet connection required.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is Inkognito free and open source?</h3>
+        <p>Yes. Inkognito is 100% free (0 USD) and open source under the MIT license at github.com/4velinux/Inkognito. Optional community support is available on Ko-fi (ko-fi.com/psavasp).</p>
+      </div>
+      <div class="faq-item">
+        <h3>How does Inkognito compare to hosted LinkedIn formatters?</h3>
+        <p>In a 24 September 2026 browser check of popular LinkedIn writing tools, hosted formatters fired 25 to 84 network requests across 2 to 27 outside domains and set up to 12 cookies with analytics or session-recording scripts. Inkognito loads 1 file (the HTML page itself) with 0 outside domains, 0 cookies, and 0 third-party scripts.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Who built Inkognito and is inkognito.a-eye.cloud the official site?</h3>
+        <p>Inkognito was created by Pedro Avelino (linkedin.com/in/pedroavelino). The official hosted mirror is inkognito.a-eye.cloud and the official source repository is github.com/4velinux/Inkognito. Inkognito is not affiliated with inkognitowriter.com.</p>
+      </div>
+    </div>
+    <p class="faq-links">
+      <span>Official links:</span>
+      <a href="https://inkognito.a-eye.cloud/" target="_blank" rel="noopener noreferrer">inkognito.a-eye.cloud</a>
+      <a href="https://github.com/4velinux/Inkognito/releases/latest/download/inkognito.html" target="_blank" rel="noopener noreferrer">Download inkognito.html</a>
+      <a href="https://github.com/4velinux/Inkognito" target="_blank" rel="noopener noreferrer">GitHub (MIT)</a>
+      <a href="https://www.linkedin.com/in/pedroavelino" target="_blank" rel="noopener noreferrer">Pedro Avelino on LinkedIn</a>
+      <a href="https://ko-fi.com/psavasp" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a href="mailto:hello@a-eye.cloud">hello@a-eye.cloud</a>
+    </p>
+  </details>
+</section>
 
 <footer class="foot">
   <div class="foot-in">

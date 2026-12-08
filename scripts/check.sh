@@ -16,8 +16,8 @@ for d in "default-src 'none'" "connect-src 'none'" "form-action 'none'" "base-ur
   grep -q "$d" "$F" && good "CSP has $d" || bad "CSP lost: $d"
 done
 
-# No external resources of any kind (links to open in a new tab are allowed)
-if grep -nE '<(script|link|img|iframe|source|video|audio|embed|object|track)[^>]*(src|href|srcset)="(https?:)?//' "$F"; then bad "external resource tag found (above)"; else good "no external scripts, styles, fonts or images"; fi
+# No external resources of any kind (links to open in a new tab are allowed; rel="canonical" is metadata, never fetched)
+if grep -nE '<(script|link|img|iframe|source|video|audio|embed|object|track)[^>]*(src|href|srcset)="(https?:)?//' "$F" | grep -vE '^([0-9]+:)?<link rel="canonical" href="https://inkognito\.a-eye\.cloud/">$'; then bad "external resource tag found (above)"; else good "no external scripts, styles, fonts or images"; fi
 if grep -nE '@import|url\(["'"'"']?(https?:)?//' "$F"; then bad "external CSS import or url() found (above)"; else good "no external CSS"; fi
 
 # No network APIs in the code
