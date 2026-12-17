@@ -8,15 +8,16 @@
 
 **by [Pedro Avelino](https://www.linkedin.com/in/pedroavelino)**
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Pedro%20Avelino-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/pedroavelino)
+[![LinkedIn](<https://img.shields.io/badge/LinkedIn-Pedro%20Avelino-0A66C2?logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiI%2BPHJlY3Qgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSIxIiB5PSIxMyIgZm9udC1mYW1pbHk9IkFyaWFsLHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjNTU1Ij5pbjwvdGV4dD48L3N2Zz4=>)](https://www.linkedin.com/in/pedroavelino)
 [![GitHub](https://img.shields.io/badge/GitHub-4velinux%2FInkognito-181717?logo=github&logoColor=white)](https://github.com/4velinux/Inkognito)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Buy%20me%20a%20coffee-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/psavasp)
+
 [![Privacy check](https://github.com/4velinux/Inkognito/actions/workflows/ci.yml/badge.svg)](https://github.com/4velinux/Inkognito/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/4velinux/Inkognito?label=release&color=3F51B5)](https://github.com/4velinux/Inkognito/releases/latest)
 [![Network requests](https://img.shields.io/badge/network%20requests-0-2E7D32)](#-the-receipts)
 [![License: MIT](https://img.shields.io/badge/license-MIT-673AB7)](LICENSE)
 
-<img src="docs/screenshot.png" alt="Inkognito editor with toolbar, character meter, LinkedIn feed preview and voice check" width="900">
+<a href="docs/screenshot.png"><img src="docs/screenshot.png" alt="Inkognito with a draft and formatting toolbar on the left, a LinkedIn feed preview showing the …more cutoff and voice suggestions on the right. Open the full-size screenshot." width="900"></a>
 
 <br>
 
@@ -24,7 +25,7 @@
 
 **That's it. That's the whole install guide.**
 
-Just want to try it first? [**inkognito.a-eye.cloud**](https://inkognito.a-eye.cloud) runs the exact same file, hosted. Same CSP, same zero network requests once it loads, just one click instead of a download.
+Just want to try it first? [**inkognito.a-eye.cloud**](https://inkognito.a-eye.cloud) runs the editor in your browser. One click instead of a download.
 
 </div>
 
@@ -32,21 +33,23 @@ Just want to try it first? [**inkognito.a-eye.cloud**](https://inkognito.a-eye.c
 
 ## 🕵️ Why this exists
 
-Every LinkedIn formatter you've used lives on somebody else's server. You paste an unpublished post, a client's name, a half-formed opinion about your boss, and it travels through their infrastructure, next to their analytics and ad scripts, before you've even hit Publish.
+An unpublished post. A client's name. A half-formed opinion about your boss.
 
-Inkognito skips the server entirely. 
+I'd rather decide which bits leave my laptop. Especially that last one.
 
-→ It's one self-contained file. Open it from Downloads, a USB stick, an offline laptop.
-→ There's nothing to sign up for and nothing to trust, because there's nothing to talk to.
-→ A strict browser policy blocks every outbound connection. Not a promise, a lock.
+Inkognito skips the server entirely.
 
-The footer shows a live counter of network requests. It stays at zero. Forever.
+→ It's one self-contained file. Open it from Downloads, a USB stick, an offline laptop.<br>
+→ There's nothing to sign up for. You can pull the plug on the router and keep writing.<br>
+→ A strict browser policy (`connect-src 'none'`) blocks connections from the editor.
+
+The footer shows a live counter of network requests. Open the file from disk, write a post, copy it. Still zero.
 
 ---
 
 ## 🔒 The receipts
 
-Talk is cheap, so I checked. On 24 September 2026, I opened the most-used LinkedIn writing tools in a clean browser and watched exactly what left the page, before and after typing a test phrase.
+Talk is cheap, so I checked. On 24 September 2026, I opened six LinkedIn writing tools and Inkognito in a clean browser. I counted requests as each page loaded and typed a test phrase wherever there was an editor.
 
 | Tool | Requests | Outside domains | Cookies | What's on the page |
 |---|:---:|:---:|:---:|---|
@@ -56,18 +59,22 @@ Talk is cheap, so I checked. On 24 September 2026, I opened the most-used Linked
 | AuthoredUp | 25 | 8 | 0 | Google, MailerLite, YouTube. No editor to type into, it funnels you to sign-up. |
 | Typefully | 84 | 2 | 0 | Google Fonts, Sentry. Mostly its own traffic. |
 | Poper | 53 | 2 | 0 | Google Fonts, Cloudflare analytics. |
-| **Inkognito** | **1** | **0** | **0** | **The page itself. Everything else is blocked at the browser level.** |
+| **Inkognito** | **1** | **0** | **0** | **The page itself. Zero further requests while writing.** |
 
-✅ Full methodology, caveats and the "why" behind the one request Inkognito does make: **[`docs/privacy-comparison.md`](docs/privacy-comparison.md)**.
+✅ [Full methodology and caveats](docs/privacy-comparison.md). This is a snapshot. A recording script on a page doesn't prove it captured the words I typed.
 
-> Re-run this check yourself. That's the entire point of a claim like this: don't take my word for it, verify it.
+**Why one request here and zero in the badge?** The hosted page has to load. Its [server-side counter](functions/README.md) can count page views and downloads. The copy on disk skips that trip. The badges above load when you read this README. They're nowhere in `inkognito.html`.
+
+> Don't take my word for it. Open the local file, clear your browser's Network panel, then type, format and copy a post. Look for HTTP requests.
 
 ---
+
+<a name="how-it-works"></a>
 
 ## ✨ What's inside
 
 **🖋️ Formatting**
-- Bold, italic, bold-italic, that toggle and combine
+- Bold and italic, on their own or together
 - 22 Unicode letter styles (script, gothic, double-struck, small caps, and more)
 - Underline, strikethrough, overline, stackable on any style
 - Emoji, symbols, dividers, case changes, find & replace
@@ -75,20 +82,22 @@ Talk is cheap, so I checked. On 24 September 2026, I opened the most-used Linked
 
 **👀 Preview**
 - Desktop (555px) and mobile (390px) feed, side by side, light or dark
-- The "…more" fold, measured on your actual text, not a guess
+- The "…more" fold, estimated from your text at each width
 - Up to 20 local images with descriptions, reorder/remove controls and an uncropped original viewer
 - First-image-dependent galleries, keyboard navigation and fit/original-size zoom, with post text alongside
-- Approximate LinkedIn photo geometry, not a verified pixel-for-pixel copy of its current interface
+- Photo layouts are approximate. LinkedIn may crop things differently.
 
 **✅ Checks**
 - Character meter for posts, comments, headlines, About, invite notes
 - Voice check: em dashes, AI-slop words, missing hooks, dead hashtags
-- **Privacy check:** emails, phone numbers, card numbers, API keys and tokens, tracking links, with one-click strip
+- **Privacy check** for emails, phone numbers, card numbers, API keys and tokens. Strip tracking tags from links in one click. Give the post a final read, too. The scanner can miss things.
 
 **💾 Drafts**
-- Saved in your browser only, unlimited, export/import as JSON, one-click erase
+- Saved in your browser only, with JSON export/import and one-click erase
 
 ---
+
+<a name="quick-start"></a>
 
 ## 🚀 Get it
 
@@ -100,11 +109,31 @@ Keep it in Downloads, on a USB stick, wherever. It works the same offline as onl
 
 Prefer the source? `git clone` the repo, open `inkognito.html`. No build step, ever.
 
+<a name="examples"></a>
+
+**🧪 Try this with the Wi-Fi off**
+
+Choose **Start writing** and paste this into **Post text**.
+
+```text
+The Wi-Fi died.
+
+I finished the post.
+```
+
+Select the first line and press **Ctrl+B** or **⌘B**. Choose **Copy for LinkedIn** and paste into a plain text editor. The first line stays bold. **Copy plain** gives you the original.
+
+- **Will they see the punchline?** Try a longer post and choose **Both** in **Feed preview**. See where “…more” lands on desktop and mobile.
+- **Did a client detail slip through?** Try `Contact alex@example.com`. **Voice check** flags the email address.
+- **Sharing a newsletter link?** Paste `https://example.com/post?utm_source=newsletter` and choose **Strip**. You get `https://example.com/post`.
+
 ---
 
-## Embedding
+<a name="embedding"></a>
 
-The shared viewer in v1.2.0 supports optional host-controlled navigation for a larger image library while keeping the normal 20-photo post limit. The host supplies one bounded local image at a time; Inkognito keeps its existing fit/zoom, keyboard and close behavior. See the [shared embedding contract](tests/README.md#shared-embedding-contract).
+## 🧩 Embedding
+
+Since v1.2.0, a host can navigate a larger image library by supplying one bounded local image at a time. Inkognito keeps the 20-photo post limit and its fit, zoom, keyboard and close controls. See the [shared embedding contract](tests/README.md#shared-embedding-contract).
 
 ## 🛠️ Optional: run it as a service
 
@@ -114,6 +143,8 @@ Everything above is the whole product for almost everyone. Only need this if you
 <summary><b>Show self-hosting options</b> (Proxmox, Docker, Windows/macOS/Linux services)</summary>
 
 ### One-line install
+
+These commands download and run code. Read [install.ps1](install.ps1) or [install.sh](install.sh) first. The [latest release](https://github.com/4velinux/Inkognito/releases/latest) includes a SHA-256 checksum for the standalone file.
 
 **Windows** (PowerShell):
 ```powershell
@@ -197,14 +228,14 @@ Alpine + lighttpd, non-root, read-only filesystem, zero capabilities.
 - **Images are temporary.** Image pixels stay in memory and are excluded from saved drafts and JSON exports. Changing drafts clears them. Choose at most 20 images, up to 12 MiB each and 48 MiB per picker selection, with 40 million decoded pixels per image and 80 million across the gallery. Original files are unchanged. Unsupported files or dimensions fail visibly and retain the previous selection.
 - **Drafts are per address.** Disk, `localhost:8765`, and a LAN IP each keep separate drafts. Export/Import moves them.
 - **Copy just works,** even on `file://` and plain `http://`, via an automatic fallback.
-- **Styled letters are Unicode look-alikes**, the same trick every formatter uses. Screen readers spell them out and LinkedIn search skips them, so style a few key phrases, not whole posts.
+- **Styled letters are Unicode look-alikes.** That's why bold survives a paste. Screen readers may spell those letters out and search can miss them. Use them sparingly and keep names and hashtags plain.
 - **Want it reachable away from home?** Use Tailscale or WireGuard, not an open port.
 
 ---
 
 ## 🤝 Contributing
 
-PRs welcome, forks encouraged. Read [CONTRIBUTING.md](CONTRIBUTING.md). One rule is non-negotiable: **zero network requests**, enforced by `scripts/check.sh` on every commit.
+PRs welcome, forks encouraged. Read [CONTRIBUTING.md](CONTRIBUTING.md). The one non-negotiable rule is **zero network requests** from the editor. Run `bash scripts/check.sh` for the [privacy check](scripts/check.sh) and see the [browser tests](tests/README.md).
 
 ## 📄 License
 
